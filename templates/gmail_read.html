@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesaj Oku - Modern Mail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background: #fff;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            color: #5f6368;
+            text-decoration: none;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .main-container {
+            max-width: 800px;
+            margin: 32px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+        }
+        
+        .message-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .message-subject {
+            font-size: 24px;
+            color: #3c4043;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+        
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .message-from {
+            font-size: 14px;
+            color: #3c4043;
+        }
+        
+        .message-from strong {
+            color: #1a73e8;
+        }
+        
+        .message-time {
+            font-size: 14px;
+            color: #5f6368;
+        }
+        
+        .encryption-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .message-body {
+            padding: 32px;
+            background: #f8f9fa;
+            min-height: 300px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #3c4043;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .message-actions {
+            padding: 24px 32px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1557b0;
+            box-shadow: 0 1px 6px rgba(27, 127, 204, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #fff;
+            color: #1a73e8;
+            border: 1px solid #dadce0;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+        
+        .btn-danger {
+            background: #d93025;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c5221f;
+        }
+        
+        .security-info {
+            background: #fef7e0;
+            border: 1px solid #fbbc04;
+            border-left: 4px solid #fbbc04;
+            padding: 16px;
+            margin: 24px 32px;
+            border-radius: 4px;
+        }
+        
+        .security-info h4 {
+            color: #b06000;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .security-info p {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="/inbox" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 0C8.9 0 0 8.9 0 20s8.9 20 20 20 20-8.9 20-20S31.1 0 20 0zm-6.4 28V12l16 8-16 8z" fill="#4285f4"/>
+                </svg>
+                <span>Modern Mail</span>
+            </a>
+        </div>
+        
+        <div class="header-right">
+            <a href="/profile" class="user-avatar">{{ username[0].upper() }}</a>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <div class="message-header">
+            <h1 class="message-subject">{{ mail.subject }}</h1>
+            
+            <div class="message-meta">
+                <div class="message-from">
+                    <strong>Gönderen:</strong> {{ mail.from_email }}
+                </div>
+                <div class="message-time">{{ mail.time }}</div>
+                <div class="encryption-badge">🔒 Şifreli</div>
+            </div>
+        </div>
+        
+        <div class="message-body">
+            {{ mail.decrypted }}
+        </div>
+        
+        <div class="security-info">
+            <h4>🔐 Güvenlik Bilgisi</h4>
+            <p>Bu mesaj uçtan uca şifrelenmiştir. Sadece siz ve gönderen mesajın içeriğini görebilir.</p>
+        </div>
+        
+        <div class="message-actions">
+            <a href="/compose?to={{ mail.from_email }}&subject=Re: {{ mail.subject }}" 
+               class="action-btn btn-primary">💬 Yanıtla</a>
+            <a href="/delete/{{ mail.id }}" class="action-btn btn-danger">🗑️ Sil</a>
+            <a href="/inbox" class="action-btn btn-secondary">← Geri Dön</a>
+        </div>
+    </div>
+</body>
+</html>

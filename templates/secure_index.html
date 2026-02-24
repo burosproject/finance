@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizli Posta - Anonim E-posta</title>
+    <link href="{{ url_for('static',filename='main.css')}}" rel="stylesheet" type="text/css">
+    <link rel="icon" href="static/logo.png" type="image/x-icon">
+    <style>
+        .secure-container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            background: var(--backborder);
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            text-align: center;
+        }
+        .secure-title {
+            font-size: 32px;
+            color: var(--color);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .secure-subtitle {
+            color: var(--ccc);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .secure-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .secure-btn {
+            padding: 15px 30px;
+            background: var(--color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--color2);
+        }
+        .secure-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        .security-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 102, 0, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--color);
+        }
+        .security-info h3 {
+            color: var(--color);
+            margin-bottom: 10px;
+        }
+        .security-info ul {
+            text-align: left;
+            color: var(--ccc);
+            font-size: 14px;
+        }
+        .security-info li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="secure-container">
+        <div class="secure-title">🔒 Gizli Posta</div>
+        <div class="secure-subtitle">Tamamen Anonim ve Şifreli E-posta Sistemi</div>
+        
+        <div class="secure-buttons">
+            <a href="/register" class="secure-btn">Yeni Hesap Oluştur</a>
+            <a href="/login" class="secure-btn">Giriş Yap</a>
+        </div>
+        
+        <div class="security-info">
+            <h3>🛡️ Güvenlik Özellikleri</h3>
+            <ul>
+                <li>✅ Gerçek e-posta adresi gerekmez</li>
+                <li>✅ Takma ad ile tam anonimlik</li>
+                <li>✅ Tüm mesajlar şifrelenir</li>
+                <li>✅ Kişisel veri saklanmaz</li>
+                <li>✅ IP adresi kaydı tutulmaz</li>
+                <li>✅ Mesajlar otomatik silinir</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        document.body.style.background = "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)";
+    </script>
+</body>
+</html>

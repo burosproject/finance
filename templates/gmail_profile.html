@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Modern Mail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            color: #5f6368;
+            text-decoration: none;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .main-container {
+            max-width: 800px;
+            margin: 32px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+        }
+        
+        .profile-header {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 500;
+            margin: 0 auto 16px;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            color: #3c4043;
+            margin-bottom: 8px;
+        }
+        
+        .profile-email {
+            font-size: 16px;
+            color: #5f6368;
+            margin-bottom: 16px;
+        }
+        
+        .profile-joined {
+            font-size: 14px;
+            color: #5f6368;
+        }
+        
+        .profile-content {
+            padding: 32px;
+        }
+        
+        .section {
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #3c4043;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        
+        .info-item {
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: #3c4043;
+            font-weight: 500;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            color: #1a73e8;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #5f6368;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #1557b0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .btn-secondary {
+            background: #fff;
+            color: #1a73e8;
+            border: 1px solid #dadce0;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="/inbox" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 0C8.9 0 0 8.9 0 20s8.9 20 20 20 20-8.9 20-20S31.1 0 20 0zm-6.4 28V12l16 8-16 8z" fill="#4285f4"/>
+                </svg>
+                <span>Modern Mail</span>
+            </a>
+        </div>
+        
+        <div class="header-right">
+            <a href="/inbox" class="user-avatar">{{ username[0].upper() }}</a>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <div class="profile-header">
+            <div class="profile-avatar">{{ username[0].upper() }}</div>
+            <h1 class="profile-name">{{ username }}</h1>
+            <div class="profile-email">{{ user_info.email }}</div>
+            <div class="profile-joined">Katılım: {{ user_info.created }}</div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="section">
+                <h2 class="section-title">Hesap Bilgileri</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Kullanıcı Adı</div>
+                        <div class="info-value">{{ username }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">E-posta</div>
+                        <div class="info-value">{{ user_info.email }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Hesap Durumu</div>
+                        <div class="info-value">✅ Aktif</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Güvenlik Seviyesi</div>
+                        <div class="info-value">🔒 Yüksek</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Mesaj İstatistikleri</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ user_info.inbox|length }}</div>
+                        <div class="stat-label">Gelen Mesaj</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ user_info.sent|length }}</div>
+                        <div class="stat-label">Gönderilen Mesaj</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ user_info.starred|length }}</div>
+                        <div class="stat-label">Yıldızlı Mesaj</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ user_info.trash|length }}</div>
+                        <div class="stat-label">Çöp</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/inbox" class="back-btn">← Gelen Kutusu</a>
+            <button class="back-btn btn-secondary">⚙️ Ayarlar</button>
+            <a href="/logout" class="back-btn btn-secondary">🚪 Çıkış Yap</a>
+        </div>
+    </div>
+</body>
+</html>

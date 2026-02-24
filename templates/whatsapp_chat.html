@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Web - Sohbet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0a1419;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            display: flex;
+            height: 100vh;
+            background: #111b21;
+        }
+        
+        .sidebar {
+            width: 350px;
+            background: #202c33;
+            border-right: 1px solid #2a3942;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            height: 60px;
+            background: #202c33;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid #2a3942;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #00a884;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .user-name {
+            color: #d9dbdd;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .user-status {
+            color: #8696a0;
+            font-size: 13px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #8696a0;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        
+        .icon-btn:hover {
+            background: #2a3942;
+            color: #d9dbdd;
+        }
+        
+        .search-container {
+            padding: 16px;
+            background: #111b21;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: #2a3942;
+            border: none;
+            border-radius: 8px;
+            color: #d9dbdd;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .search-input::placeholder {
+            color: #8696a0;
+        }
+        
+        .user-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #2a3942;
+        }
+        
+        .user-item:hover {
+            background: #2a3942;
+        }
+        
+        .user-avatar-small {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        
+        .user-info-main {
+            flex: 1;
+        }
+        
+        .user-name-main {
+            color: #d9dbdd;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        
+        .user-status-main {
+            color: #8696a0;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8696a0;
+        }
+        
+        .status-indicator.online {
+            background: #00a884;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0a1419;
+        }
+        
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #8696a0;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .welcome-icon {
+            font-size: 120px;
+            margin-bottom: 24px;
+            opacity: 0.5;
+        }
+        
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 16px;
+            color: #d9dbdd;
+        }
+        
+        .welcome-text {
+            font-size: 16px;
+            line-height: 1.5;
+            max-width: 400px;
+        }
+        
+        .message-form {
+            padding: 16px;
+            background: #202c33;
+            border-top: 1px solid #2a3942;
+        }
+        
+        .form-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 10px 12px;
+            background: #2a3942;
+            border: none;
+            border-radius: 20px;
+            color: #d9dbdd;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .message-input::placeholder {
+            color: #8696a0;
+        }
+        
+        .send-btn {
+            background: #00a884;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .send-btn:hover {
+            background: #008069;
+        }
+        
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #323232;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">{{ username[0].upper() }}</div>
+                    <div class="user-details">
+                        <div class="user-name">{{ username }}</div>
+                        <div class="user-status">{{ user_info.status }}</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="/profile" class="icon-btn">👤</a>
+                    <a href="/logout" class="icon-btn">🚪</a>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Kullanıcı ara...">
+            </div>
+            
+            <div class="user-list">
+                {% for user in users %}
+                    <div class="user-item" onclick="location.href='/chat/{{ user.username }}'">
+                        <img src="{{ user.profile_pic }}" alt="{{ user.username }}" class="user-avatar-small">
+                        <div class="user-info-main">
+                            <div class="user-name-main">{{ user.username }}</div>
+                            <div class="user-status-main">
+                                <span class="status-indicator {% if user.status == 'Çevrimiçi' %}online{% endif %}"></span>
+                                {{ user.status }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div class="welcome-screen">
+                <div class="welcome-icon">💬</div>
+                <h1 class="welcome-title">WhatsApp Web'e Hoş Geldiniz</h1>
+                <p class="welcome-text">
+                    Sohbet başlamak için sol menüden bir kullanıcı seçin. 
+                    Anlık mesajlaşma, dosya paylaşımı ve daha fazlası...
+                </p>
+            </div>
+            
+            <div class="message-form" style="display: none;">
+                <form method="POST" action="/send_message">
+                    <div class="form-group">
+                        <input type="hidden" name="receiver" id="receiver">
+                        <input type="text" 
+                               name="message" 
+                               class="message-input" 
+                               placeholder="Mesaj yazın..."
+                               required>
+                        <button type="submit" class="send-btn">➤</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    </body>
+</html>

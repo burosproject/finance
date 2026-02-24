@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesap Oluştur - Modern Mail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo svg {
+            width: 75px;
+            height: 75px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: #5f6368;
+            font-weight: 400;
+            margin-top: 16px;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            color: #202124;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 1px 6px rgba(26, 115, 232, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: #5f6368;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .btn:hover {
+            background: #1557b0;
+            box-shadow: 0 1px 6px rgba(27, 127, 204, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #fff;
+            color: #1a73e8;
+            border: 1px solid #dadce0;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+        
+        .links {
+            text-align: center;
+        }
+        
+        .links a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .alert-error {
+            background: #fce8e6;
+            color: #d93025;
+            border: 1px solid #f62802;
+        }
+        
+        .alert-success {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #038754;
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            border-radius: 2px;
+            background: #e0e0e0;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .strength-weak { background: #d93025; width: 33%; }
+        .strength-medium { background: #fbbc04; width: 66%; }
+        .strength-strong { background: #137333; width: 100%; }
+        
+        .google-footer {
+            position: fixed;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #5f6368;
+            font-size: 12px;
+        }
+        
+        .google-footer a {
+            color: #70757a;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        
+        .google-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <svg width="75" height="75" viewBox="0 0 75 75" xmlns="http://www.w3.org/2000/svg">
+                <path d="M37.5 0C16.8 0 0 16.8 0 37.5S16.8 75 37.5 75 75 58.2 75 37.5 58.2 0 37.5 0zm-12 52.5V22.5L48 37.5l-22.5 15z" fill="#4285f4"/>
+                <path d="M12 37.5C12 25.1 20.1 14.6 31.2 10.2L19.5 37.5 31.2 64.8C20.1 60.4 12 49.9 12 37.5z" fill="#34a853"/>
+                <path d="M63 37.5C63 49.9 54.9 60.4 43.8 64.8L55.5 37.5 43.8 10.2C54.9 14.6 63 25.1 63 37.5z" fill="#fbbc04"/>
+                <path d="M31.2 10.2L19.5 37.5 31.2 64.8C37.5 67.2 44.1 67.2 50.4 64.8L62.1 37.5 50.4 10.2C44.1 7.8 37.5 7.8 31.2 10.2z" fill="#ea4335"/>
+            </svg>
+            <h1>Modern Mail</h1>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <h2 class="form-title">Yeni hesap oluşturun</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Kullanıcı adı</label>
+                <input type="text" 
+                       name="username" 
+                       class="form-input" 
+                       placeholder="Kullanıcı adınız"
+                       required
+                       minlength="3"
+                       maxlength="20"
+                       autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">E-posta</label>
+                <input type="email" 
+                       name="email" 
+                       class="form-input" 
+                       placeholder="ornek@email.com"
+                       required
+                       autocomplete="email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Şifre</label>
+                <input type="password" 
+                       name="password" 
+                       class="form-input" 
+                       placeholder="En az 6 karakter"
+                       required
+                       minlength="6"
+                       id="password"
+                       autocomplete="new-password">
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="strengthBar"></div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Şifre onayı</label>
+                <input type="password" 
+                       name="confirm_password" 
+                       class="form-input" 
+                       placeholder="Şifrenizi tekrar girin"
+                       required
+                       minlength="6"
+                       id="confirmPassword"
+                       autocomplete="new-password">
+            </div>
+            
+            <button type="submit" class="btn">Hesap oluştur</button>
+        </form>
+        
+        <div class="links">
+            <a href="/">Giriş sayfasına dön</a>
+        </div>
+    </div>
+    
+    <div class="google-footer">
+        <a href="#">Gizlilik</a>
+        <a href="#">Şartlar</a>
+        <a href="#">Modern Mail © 2026</a>
+    </div>
+    
+    <script>
+        // Şifre gücü kontrolü
+        const password = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            return strength;
+        }
+        
+        password.addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            strengthBar.className = 'password-strength-bar';
+            
+            if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-medium');
+            } else {
+                strengthBar.classList.add('strength-strong');
+            }
+            
+            // Şifre eşleşme kontrolü
+            if (confirmPassword.value && this.value !== confirmPassword.value) {
+                confirmPassword.style.borderColor = '#d93025';
+            } else if (confirmPassword.value && this.value === confirmPassword.value) {
+                confirmPassword.style.borderColor = '#137333';
+            }
+        });
+        
+        confirmPassword.addEventListener('input', function() {
+            if (this.value !== password.value) {
+                this.style.borderColor = '#d93025';
+            } else {
+                this.style.borderColor = '#137333';
+            }
+        });
+    </script>
+</body>
+</html>

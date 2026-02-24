@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesaj Yaz - Gizli Posta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .security-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .compose-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .compose-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        .char-counter {
+            text-align: right;
+            color: #6c757d;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .security-notice {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .security-notice h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .security-notice p {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="user-info">
+                <div class="user-name">🔒 {{ username }}</div>
+                <div class="security-badge">Şifreli</div>
+            </div>
+            <div class="nav-buttons">
+                <a href="/inbox" class="btn btn-secondary">📨 Gelen Kutusu</a>
+                <a href="/sent" class="btn btn-secondary">📤 Gönderilenler</a>
+                <a href="/logout" class="btn btn-secondary">🚪 Çıkış</a>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="compose-container">
+            <h2 class="compose-title">✉️ Şifreli Mesaj Gönder</h2>
+            
+            <div class="security-notice">
+                <h4>🔐 Güvenlik Bilgisi</h4>
+                <p>Bu mesaj şifrelenerek gönderilecektir. Sadece alıcı mesajı okuyabilir. Mesajlar sunucuda şifreli olarak saklanır.</p>
+            </div>
+            
+            <form method="POST" id="composeForm">
+                <div class="form-group">
+                    <label for="to">Alıcı Kullanıcı Adı</label>
+                    <input type="text" 
+                           id="to" 
+                           name="to" 
+                           placeholder="Alıcının kullanıcı adı..." 
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Konu</label>
+                    <input type="text" 
+                           id="subject" 
+                           name="subject" 
+                           placeholder="Mesaj konusu..." 
+                           maxlength="100"
+                           required>
+                    <div class="char-counter">
+                        <span id="subjectCounter">0</span>/100
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mesaj</label>
+                    <textarea id="message" 
+                              name="message" 
+                              placeholder="Mesajınızı buraya yazın... (max 2000 karakter)"
+                              maxlength="2000"
+                              required></textarea>
+                    <div class="char-counter">
+                        <span id="messageCounter">0</span>/2000
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    🔒 Şifreli Gönder
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Karakter sayacı
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const subjectCounter = document.getElementById('subjectCounter');
+        const messageCounter = document.getElementById('messageCounter');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        subjectInput.addEventListener('input', function() {
+            subjectCounter.textContent = this.value.length;
+        });
+        
+        messageInput.addEventListener('input', function() {
+            messageCounter.textContent = this.value.length;
+        });
+        
+        // Form gönderimi
+        document.getElementById('composeForm').addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '🔐 Şifreleniyor...';
+        });
+        
+        // Otomatik taslak kaydetme
+        let draftTimeout;
+        function saveDraft() {
+            const draft = {
+                to: document.getElementById('to').value,
+                subject: subjectInput.value,
+                message: messageInput.value,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('mailDraft', JSON.stringify(draft));
+        }
+        
+        messageInput.addEventListener('input', function() {
+            clearTimeout(draftTimeout);
+            draftTimeout = setTimeout(saveDraft, 2000);
+        });
+        
+        // Taslak yükleme
+        window.addEventListener('load', function() {
+            const draft = localStorage.getItem('mailDraft');
+            if (draft) {
+                const draftData = JSON.parse(draft);
+                const timeDiff = new Date() - new Date(draftData.timestamp);
+                if (timeDiff < 3600000) { // 1 saat içindeki taslaklar
+                    if (confirm('Kaydedilmiş bir taslak bulundu. Yüklemek ister misiniz?')) {
+                        document.getElementById('to').value = draftData.to || '';
+                        subjectInput.value = draftData.subject || '';
+                        messageInput.value = draftData.message || '';
+                        subjectCounter.textContent = subjectInput.value.length;
+                        messageCounter.textContent = messageInput.value.length;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

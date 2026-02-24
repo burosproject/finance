@@ -1,0 +1,21 @@
+{
+  "ffftr": {
+    "email": "fahab49290@netoiu.com",
+    "password": {
+      "hash": "7KGOxwIj9GLZDW8sx0Cspp8r52w6U0p0F0jT0MIjPyA=",
+      "salt": "b2a121f8fa26b094f7ae18d8925577a6"
+    },
+    "created": "2026-02-24 20:19:10",
+    "inbox": [
+      1
+    ],
+    "sent": [
+      1
+    ],
+    "drafts": [],
+    "starred": [],
+    "trash": [
+      1
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol - Gizli Posta</title>
+    <link href="{{ url_for('static',filename='main.css')}}" rel="stylesheet" type="text/css">
+    <link rel="icon" href="static/logo.png" type="image/x-icon">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 30px;
+            background: var(--backborder);
+            border-radius: 15px;
+            border: 2px solid var(--border);
+        }
+        .auth-title {
+            font-size: 28px;
+            color: var(--color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            color: var(--light);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--light);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color);
+        }
+        .form-input::placeholder {
+            color: var(--ccc);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--color2);
+        }
+        .submit-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: var(--color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .alert-error {
+            background: rgba(179, 0, 0, 0.2);
+            border: 1px solid #b30000;
+            color: #ff6666;
+        }
+        .alert-success {
+            background: rgba(0, 179, 0, 0.2);
+            border: 1px solid #00b300;
+            color: #66ff66;
+        }
+        .nickname-info {
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid var(--color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: var(--ccc);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-title">🔐 Yeni Hesap Oluştur</div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="nickname-info">
+            <strong>⚠️ Önemli:</strong> Takma adınız diğer kullanıcılar tarafından görünecektir. 
+            Gerçek isminizi veya kişisel bilgilerinizi kullanmayın.
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label" for="nickname">Takma Ad</label>
+                <input type="text" 
+                       id="nickname" 
+                       name="nickname" 
+                       class="form-input" 
+                       placeholder="GizliKedi123"
+                       required
+                       minlength="3"
+                       maxlength="20">
+                <small style="color: var(--ccc);">3-20 karakter, harf ve rakam</small>
+            </div>
+            
+            <button type="submit" class="submit-btn">Hesap Oluştur</button>
+        </form>
+        
+        <div class="back-link">
+            <a href="/">← Ana Sayfaya Dön</a>
+        </div>
+    </div>
+    
+    <script>
+        document.body.style.background = "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)";
+        
+        // Takma ad doğrulama
+        document.getElementById('nickname').addEventListener('input', function(e) {
+            const value = e.target.value;
+            const pattern = /^[a-zA-Z0-9ğüşıöçĞÜŞİÖÇ]+$/;
+            
+            if (!pattern.test(value) && value !== '') {
+                e.target.setCustomValidity('Sadece harf ve rakam kullanabilirsiniz');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

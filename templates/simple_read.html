@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesaj Oku - Gizli Posta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .security-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .encryption-badge {
+            background: #ffc107;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .message-header {
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .message-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .message-from {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .message-time {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .message-body {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .security-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .security-info h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .security-info p {
+            color: #0c5460;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .confirm-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 30px;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        .confirm-title {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .confirm-text {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+            }
+            
+            .message-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .message-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="user-info">
+                <div class="user-name">🔒 {{ username }}</div>
+                <div class="security-badge">Şifreli</div>
+            </div>
+            <div class="nav-buttons">
+                <a href="/inbox" class="btn btn-secondary">📨 Gelen Kutusu</a>
+                <a href="/sent" class="btn btn-secondary">📤 Gönderilenler</a>
+                <a href="/compose" class="btn btn-primary">✉️ Yeni Mesaj</a>
+                <a href="/logout" class="btn btn-secondary">🚪 Çıkış</a>
+            </div>
+        </div>
+        
+        <div class="message-container">
+            <div class="encryption-badge">
+                🔒 Bu mesaj şifreli olarak saklanmıştır
+            </div>
+            
+            <div class="message-header">
+                <h1 class="message-title">{{ mail.subject }}</h1>
+                <div class="message-meta">
+                    <div class="message-from">👤 Gönderen: {{ mail.from }}</div>
+                    <div class="message-time">📅 {{ mail.time }}</div>
+                </div>
+            </div>
+            
+            <div class="message-body">
+                {{ mail.decrypted }}
+            </div>
+            
+            <div class="message-actions">
+                <a href="/compose?to={{ mail.from }}&subject=Re: {{ mail.subject }}" 
+                   class="btn btn-primary">💬 Yanıtla</a>
+                <button onclick="confirmDelete()" class="btn btn-danger">🗑️ Sil</button>
+                <a href="/inbox" class="btn btn-secondary">← Geri Dön</a>
+            </div>
+            
+            <div class="security-info">
+                <h4>🔐 Güvenlik Bilgisi</h4>
+                <p>Bu mesaj uçtan uca şifrelenmiştir. Sadece siz ve gönderen mesajın içeriğini görebilir. Mesajı okuduktan sonra istediğiniz zaman silebilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Silme onay dialog -->
+    <div id="confirmDialog" class="confirm-dialog" style="display: none;">
+        <h3 class="confirm-title">Mesajı Sil</h3>
+        <p class="confirm-text">Bu mesajı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+        <div class="confirm-buttons">
+            <button onclick="deleteMessage()" class="btn btn-danger">Evet, Sil</button>
+            <button onclick="cancelDelete()" class="btn btn-secondary">İptal</button>
+        </div>
+    </div>
+    
+    <div id="confirmOverlay" class="confirm-overlay" style="display: none;" onclick="cancelDelete()"></div>
+    
+    <script>
+        function confirmDelete() {
+            document.getElementById('confirmDialog').style.display = 'block';
+            document.getElementById('confirmOverlay').style.display = 'block';
+        }
+        
+        function cancelDelete() {
+            document.getElementById('confirmDialog').style.display = 'none';
+            document.getElementById('confirmOverlay').style.display = 'none';
+        }
+        
+        function deleteMessage() {
+            window.location.href = '/delete/{{ mail.id }}';
+        }
+        
+        // Otomatik imha (5 dakika sonra)
+        const destroyTime = 5 * 60 * 1000; // 5 dakika
+        setTimeout(() => {
+            if (confirm('Bu mesaj güvenlik nedeniyle otomatik olarak silinecek. Sayfayı yenileyin.')) {
+                window.location.href = '/delete/{{ mail.id }}';
+            }
+        }, destroyTime);
+        
+        // Kopyalama engelleme (isteğe bağlı)
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Mesaj - Modern Mail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            color: #5f6368;
+            text-decoration: none;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .compose-container {
+            max-width: 800px;
+            margin: 32px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+        }
+        
+        .compose-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .compose-title {
+            font-size: 22px;
+            color: #3c4043;
+            font-weight: 400;
+        }
+        
+        .compose-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .compose-form {
+            padding: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #1a73e8;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 12px 16px;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            resize: vertical;
+        }
+        
+        .form-textarea:focus {
+            border-color: #1a73e8;
+        }
+        
+        .compose-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .footer-left {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .send-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .send-btn:hover {
+            background: #1557b0;
+            box-shadow: 0 1px 6px rgba(27, 127, 204, 0.3);
+        }
+        
+        .discard-btn {
+            background: none;
+            border: none;
+            color: #5f6368;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .discard-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #323232;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .alert-success {
+            background: #137333;
+        }
+        
+        .alert-error {
+            background: #d93025;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="/inbox" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 0C8.9 0 0 8.9 0 20s8.9 20 20 20 20-8.9 20-20S31.1 0 20 0zm-6.4 28V12l16 8-16 8z" fill="#4285f4"/>
+                </svg>
+                <span>Modern Mail</span>
+            </a>
+        </div>
+        
+        <div class="header-right">
+            <a href="/profile" class="user-avatar">{{ username[0].upper() }}</a>
+        </div>
+    </header>
+    
+    <div class="compose-container">
+        <div class="compose-header">
+            <h1 class="compose-title">Yeni Mesaj</h1>
+            <div class="compose-actions">
+                <button class="icon-btn">📎</button>
+                <button class="icon-btn">🗑️</button>
+            </div>
+        </div>
+        
+        <form method="POST" class="compose-form">
+            <div class="form-group">
+                <input type="email" 
+                       name="to" 
+                       class="form-input" 
+                       placeholder="Alıcı"
+                       required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" 
+                       name="subject" 
+                       class="form-input" 
+                       placeholder="Konu"
+                       required>
+            </div>
+            
+            <div class="form-group">
+                <textarea name="message" 
+                          class="form-textarea" 
+                          placeholder="Mesajınızı yazın..."
+                          required></textarea>
+            </div>
+            
+            <div class="compose-footer">
+                <div class="footer-left">
+                    <button type="button" class="discard-btn">Vazgeç</button>
+                </div>
+                <button type="submit" class="send-btn">Gönder</button>
+            </div>
+        </form>
+    </div>
+    
+    </body>
+</html>
